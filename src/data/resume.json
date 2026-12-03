@@ -2,7 +2,7 @@
   "version": 1,
   "profile": {
     "name": "吴文宇",
-    "role": "全栈开发工程师",
+    "role": "AI 应用开发工程师",
     "gender": "男",
     "age": "29",
     "phone": "15622178416",
@@ -24,36 +24,45 @@
   "work": [
     {
       "id": "job-chinasoft",
-      "title": "中软国际",
-      "subtitle": "",
-      "period": "2025 年 12 月 ~ 2026 年 9 月",
-      "description": "",
+      "title": "中软国际 / 珠海爱蒲京软件",
+      "subtitle": "AI 应用开发工程师",
+      "period": "2024 年 10 月 ~ 2026 年 9 月",
+      "description": "**业务背景（SHSOP / 香港 CDCC 慢病共治计划）**：面向香港政府针对 45 岁以上三高人群推行的“慢性疾病共同治理先导计划”综合服务平台，打通 18 区地区康健中心（DHC）、私家家庭医生与患者的跨机构协同链路。负责平台 AI 业务应用与底层数据、评测中台的架构设计及工程落地。",
       "projects": [
         {
-          "id": "p-clinical",
-          "title": "SHSOP",
+          "id": "p-cdcc-triage",
+          "title": "CDCC 入组政策导诊与家庭医生配对系统",
           "subtitle": "",
           "period": "",
-          "tags": "React, TypeScript, Nest.js, Nodejs, MongoDB, Redis",
-          "description": "**项目描述**： SHSOP 一站式策略性健康服务运作平台,是面向香港政府相关医疗政策与医疗服务流程的大型业务平台。项目覆盖 Clinical Help Profile、CDM FE、CDM BE 等多个子系统,为医护人员、运营人员及相关参与者提供临床资料维护、慢病管理与业务协同能力。\n\n**工作内容**\n\n1. 负责 SHSOP 旗下 Clinical Help Profile 与 CDM FE / BE 项目的需求开发、问题修复和版本迭代,完成前后端业务功能对接与联调。\n\n2. 重点参与 CDM 模块 CDF 相关业务开发,处理表单数据采集、字段校验、流程状态流转、接口入参与返回数据适配,支撑慢病管理场景下的数据录入与临床跟进。\n\n3. 参与新的 Medication 业务开发,负责药物信息展示、录入、更新及相关业务规则处理,保证页面交互、接口逻辑与后端数据结构一致。\n\n4. 配合业务、测试及后端团队定位线上及 UAT 环境问题,梳理异常数据和边界场景,提升模块交付质量与维护效率。\n\n**项目亮点**\n\n1. 针对 CDF 新旧版本表单逻辑相互影响的问题,建立统一的 版本兼容机制,隔离不同版本的字段、规则与状态处理逻辑,提升系统扩展性并降低后续重复开发成本。\n\n2. 推动复杂业务规则由前端硬编码向 配置化管理 演进,将 表单计算、字段联动、显示隐藏及状态控制 统一抽象,提升需求交付效率和规则维护性。\n\n3. 针对跨版本历史数据无法稳定复用的问题,建设 4 类数据转换与复制流程,支持历史记录在不同表单版本间复用,提升数据兼容性及医护人员操作效率。\n\n4. 优化多条数据场景下新增、删除、修改和复制的页面性能,通过 局部更新、精细化订阅 及 请求复用 减少重复渲染,提升复杂表单页面响应速度。\n\n5. 统一动态表单的 数据缓存与初始化流程,解决重复请求及异步数据加载顺序不一致导致的数据异常问题,提升页面稳定性和数据准确性。\n\n6. 梳理 前端、BFF、Clinical 及 Referral 服务链路,统一 多系统间状态判断口径,提升跨系统数据一致性和问题定位效率。",
+          "tags": "NestJS, TypeScript, LangGraph, PostgreSQL, pgvector, React, SSE",
+          "description": "1. 基于 LangGraph 编排业务工具调用，实时查询 18 区 DHC 预约名额、私家家庭医生剩余配额及共付额（Co-payment），结合 Zod 参数校验与缺参追问引导完成预登记，==工具调用参数提取准确率达 96%==。\n\n2. 对接数据中台政策知识库，检索 Top-K 政策条款拼装上下文并强制附带出处引用，精准核验市民入组资格与资助规则。\n\n3. 基于 SSE 实现前后端流式交互，单次会话自动串联“政策核验 → 名额查询 → 医生推荐”链路，==首字延迟控制在 1.5s 以内==。",
           "url": ""
-        }
-      ]
-    },
-    {
-      "id": "job-zhuhai",
-      "title": "珠海爱蒲京软件",
-      "subtitle": "",
-      "period": "2024 年 10 月 ~ 2025 年 12 月",
-      "description": "",
-      "projects": [
+        },
         {
-          "id": "p-health",
-          "title": "SHSOP",
+          "id": "p-cdcc-agent",
+          "title": "院外慢病长周期随访与临床协同 Agent",
           "subtitle": "",
           "period": "",
-          "tags": "Nest.js, Nodejs, MongoDB, Redis",
-          "description": "**项目描述**：SHSOP 一站式策略性健康服务运作平台，一个大型的医疗平台,集成各种香港政府相关医疗政策实施的入口,并为相关人员提供各种医疗服务\n\n**工作内容**\n\n1. 负责多个政府资助或合作项目业务,如 CDCC(慢性疾病共同治理计划)、Dental PPP(牙科公私营合作计划)、MvCarer(移动照护服务) 等等\n\n2. 系统提供多种核心业务模块,包括: 人员登记(Enrol)、医生档案(DrProfile)、临床管理(Clinical / ClinicalTeam)、转介管理(Referral)、参与者管理(Participant) 等,支撑不同医疗项目的统一运营。\n\n**项目亮点**\n\n1. 项目采用 NestJS 构建后端服务,基于 微服务架构(Microservices Architecture) 设计,实现各业务模块(如 enrol、drprofile、referral、participant 等)的独立部署与灵活扩展,提升系统的可维护性与稳定性。\n\n2. 前后端分离设计:后端通过 RESTful API 提供统一接口服务,前端独立开发与部署,提升了团队并行开发效率与模块解耦度,支持多项目统一集成。\n\n3. 系统运行于 OpenShift 容器平台, 结合 CI/CD 流程实现自动化构建、部署与回滚,确保不同环境 (DEV/UAT/PROD)的一致性与快速交付。\n\n4. 团队采用 Scrum 敏捷开发流程,按迭代(Sprint)进行需求规划、开发与测试,灵活响应业务变更,持续优化系统性能与用户体验。",
+          "tags": "NestJS, TypeScript, LangGraph, PostgreSQL, Redis, React, SSE",
+          "description": "1. 基于 LangGraph StateGraph 构建院外随访工作流并设置最大循环步数（12 步）防死循环，持续追踪患者血压、血糖及 HbA1c 趋势，识别连续异常或疑似漏服药风险并主动追问、同步 DHC 个案经理。\n\n2. 设计分层记忆持久化方案，将过敏史、在服药物等核心医疗事实作为固定槽位注入，日常随访记录定期异步摘要并持久化至 PostgreSQL，解决跨月上下文膨胀，==长周期会话 Token 消耗降低约 50%==。\n\n3. 复诊前自动聚合跨机构化验与护理记录，结合临床指南与资助药单流式生成带溯源引用的接诊简报；针对调药建议、转介公立医院（Referral）等高风险写操作，通过 `interrupt()` 挂起并经 SSE 推送审批卡片至 React 端，实现 ==100% 医生确认后落库==。",
+          "url": ""
+        },
+        {
+          "id": "p-cdcc-data",
+          "title": "CDCC 医疗数据中台（数据治理、脱敏与 RAG 知识库流水线）",
+          "subtitle": "",
+          "period": "",
+          "tags": "NestJS, TypeScript, PostgreSQL, pgvector, Redis",
+          "description": "1. 搭建多源医疗数据接入与清洗流水线，在网关层落地正则 + NER 双向 PII 脱敏（屏蔽姓名、香港身份证号、联系方式，映射关系存 Redis 设短 TTL 实时还原），确保原始隐私不出内网。\n\n2. 构建覆盖 CDCC 政策条款、临床诊疗路径及资助基本药物清单的 pgvector 知识库流水线，按条款层级结构化切片并建立 HNSW 索引，结合 BM25 + 向量混合检索与 Rerank 重排提升专业药名召回精度，==知识库查询 P90 延迟 < 200ms==。\n\n3. 在网关层前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路拦截并触发急诊指引，==危急值硬规则拦截率达 100%==。",
+          "url": ""
+        },
+        {
+          "id": "p-cdcc-eval",
+          "title": "AI 评测与可观测中台（自动化回归、审计与容灾）",
+          "subtitle": "",
+          "period": "",
+          "tags": "NestJS, TypeScript, PostgreSQL, Docker, Nginx",
+          "description": "1. 建设自动化评测中台，分批沉淀覆盖高频咨询、政策边界与危急值红线的黄金测试集，发版前跑全量回归脚本（硬指标由代码校验，语义忠实度与幻觉由大模型作为 Judge 评分），并配置线上每日抽样评分告警。\n\n2. 搭建 LLM 全链路调用审计系统，将模型名、Token 消耗、耗时、降级状态写入 PostgreSQL，支持按 `traceId` 分钟级排查完整调用链及按日聚合核算成本。\n\n3. 设计双模型动态路由（复杂随访与简报走主力模型，参数提取走轻量模型）及“主模型 → 备用模型 → 静态兜底”三层容灾与 30s 超时熔断，完成 Docker 部署及 Nginx SSE 防缓冲调优，==整体可用性 > 95% 且推理成本降低约 40%==。",
           "url": ""
         }
       ]
@@ -106,7 +115,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- 熟练使用 **React、Vue 3、TypeScript**，具备 Web 和小程序开发经验。\n- 熟悉 **Node.js、NestJS**，能够独立开发后端接口及权限认证。\n- 熟悉 **MySQL、MongoDB、Redis**，掌握常用数据存储与缓存方案。\n- 熟悉 **Docker、Linux、CI/CD**，能够完成项目构建与部署。\n- 熟练使用 **AI 工具**辅助编码、重构、测试与问题排查。",
+  "skills": "- 熟练掌握 **AI Agent 与工作流编排**：基于 **LangGraph / StateGraph** 落地工具调用、分层记忆持久化、人机协同审批（`interrupt()`）及多模型动态路由与降级容灾。\n- 熟练掌握 **RAG 知识库与数据治理**：基于 **PostgreSQL / pgvector（HNSW）** 构建结构化切片、**BM25 + 向量混合检索与 Rerank 重排**流水线，具备网关层 **PII 脱敏**与危急值规则拦截经验。\n- 具备 **AI 评测与可观测中台**建设经验：熟悉黄金测试集回归、LLM-as-a-Judge 评测、全链路 `traceId` 审计与 Token 成本核算。\n- 熟练使用 **TypeScript、NestJS、Node.js、React、Vue 3**，具备 **SSE** 流式交互与复杂前后端全栈工程落地能力。\n- 熟悉 **PostgreSQL、Redis、MySQL、MongoDB** 及 **Docker、Nginx、Linux、CI/CD**，能够独立完成服务部署、SSE 防缓冲调优与线上问题排查。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 14

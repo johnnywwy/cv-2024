@@ -37,17 +37,18 @@ describe('resume backups', () => {
   it('round trips the full latest resume and settings', () => {
     const parsed = parseBackup(JSON.stringify(source))
     expect(parsed).toEqual(mergeShsopWorkHistory(resumeSchema.parse(source)))
+    expect(parsed.profile.role).toBe('AI 应用开发工程师')
     expect(parsed.work.map((job) => job.title)).toEqual([
       '中软国际 / 珠海爱蒲京软件',
       '广州华夏汇海科技有限公司',
     ])
     expect(source.work.map((job) => job.title)).toEqual([
-      '中软国际',
-      '珠海爱蒲京软件',
+      '中软国际 / 珠海爱蒲京软件',
       '广州华夏汇海科技有限公司',
     ])
-    expect(source.work[0].projects[0].description).toContain('Medication')
-    expect(source.work[0].projects[0].description).toContain('4 类数据转换')
+    expect(source.work[0].projects).toHaveLength(4)
+    expect(source.work[0].projects[0].title).toContain('CDCC 入组政策导诊与家庭医生配对系统')
+    expect(source.work[0].projects[1].description).toContain('LangGraph StateGraph')
   })
   it('rejects incompatible, broken, duplicate and malicious backup data', () => {
     expect(() => parseBackup('{')).toThrow()
