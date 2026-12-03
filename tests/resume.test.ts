@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
 import source from '../src/data/resume.json'
+import { createDefaultResume } from '../src/data/defaultResume'
+import { resolveResumePreset } from '../src/data/presets'
 import { mergeShsopWorkHistory, parseBackup, resumeSchema } from '../src/types/resume'
 import { renderMarkdown, exportMarkdown, safeUrl } from '../src/lib/markdown'
 import { Editor } from '@tiptap/vue-3'
@@ -49,6 +51,20 @@ describe('resume backups', () => {
     expect(source.work[0].projects).toHaveLength(4)
     expect(source.work[0].projects[0].title).toContain('CDCC 入组政策导诊与家庭医生配对系统')
     expect(source.work[0].projects[1].description).toContain('LangGraph StateGraph')
+  })
+  it('switches between default AI resume and fullstack resume via URL query param', () => {
+    expect(resolveResumePreset('')).toBe('ai')
+    expect(resolveResumePreset('?v=ai')).toBe('ai')
+    expect(resolveResumePreset('?v=fullstack')).toBe('fullstack')
+    expect(resolveResumePreset('?v=FULLSTACK')).toBe('fullstack')
+
+    const aiResume = createDefaultResume('ai')
+    const fullstackResume = createDefaultResume('fullstack')
+    expect(aiResume.profile.role).toBe('AI 应用开发工程师')
+    expect(aiResume.work[0].projects).toHaveLength(4)
+    expect(fullstackResume.profile.role).toBe('全栈开发工程师')
+    expect(fullstackResume.work[0].projects).toHaveLength(1)
+    expect(fullstackResume.work[0].projects[0].title).toBe('SHSOP')
   })
   it('rejects incompatible, broken, duplicate and malicious backup data', () => {
     expect(() => parseBackup('{')).toThrow()

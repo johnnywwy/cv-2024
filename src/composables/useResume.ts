@@ -1,7 +1,11 @@
 import { computed, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import { get, set } from 'idb-keyval'
 import { createDefaultResume, loadDefaultResume } from '../data/defaultResume'
-import publishedResume from '../data/resume.json'
+import {
+  getPublishedResumeSource,
+  resolveResumePreset,
+  type ResumePreset,
+} from '../data/presets'
 import { mergeShsopWorkHistory, type ResumeDocument } from '../types/resume'
 import {
   cloneResume,
@@ -13,16 +17,24 @@ import {
 
 // Each published data revision starts with the resume shipped by the build.
 // Old drafts remain in their own storage keys and cannot shadow a new release.
-const publishedRevision = Array.from(JSON.stringify(publishedResume)).reduce(
-  (hash, character) => Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0,
-  2166136261,
-).toString(16)
-export const WORKSPACE_KEY = import.meta.env.PROD
-  ? `resume-studio:published:${publishedRevision}`
-  : 'resume-studio:workspace:v2'
+function computeRevision(value: unknown): string {
+  return Array.from(JSON.stringify(value))
+    .reduce((hash, character) => Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0, 2166136261)
+    .toString(16)
+}
+export function getWorkspaceKey(preset: ResumePreset = resolveResumePreset()): string {
+  if (import.meta.env.PROD) {
+    const revision = computeRevision(getPublishedResumeSource(preset))
+    return `resume-studio:published:${preset}:${revision}`
+  }
+  return preset === 'ai' ? 'resume-studio:workspace:v2' : `resume-studio:workspace:v2:${preset}`
+}
+export const WORKSPACE_KEY = getWorkspaceKey('ai')
 export const LEGACY_KEY = 'resume-studio:v1'
 export function useResume() {
-  const workspace = ref<ResumeWorkspace>(createWorkspace(createDefaultResume()))
+  const preset = resolveResumePreset()
+  const workspaceKey = getWorkspaceKey(preset)
+  const workspace = ref<ResumeWorkspace>(createWorkspace(createDefaultResume(preset)))
   const activeVariant = computed(() =>
     workspace.value.variants.find((item) => item.id === workspace.value.activeId)!,
   )
@@ -47,7 +59,7 @@ export function useResume() {
       .catch(() => {})
       .then(async () => {
         try {
-          await set(WORKSPACE_KEY, snapshot)
+          await set(workspaceKey, snapshot)
           if (current === revision) status.value = '所有版本已保存到此浏览器'
         } catch {
           status.value = '保存失败，请导出 JSON 备份'
@@ -63,15 +75,17 @@ export function useResume() {
   }
   onMounted(async () => {
     try {
-      const saved = await get<string>(WORKSPACE_KEY)
+      const saved = await get<string>(workspaceKey)
       const legacy =
-        saved === undefined && !import.meta.env.PROD ? await get<string>(LEGACY_KEY) : undefined
+        saved === undefined && !import.meta.env.PROD && preset === 'ai'
+          ? await get<string>(LEGACY_KEY)
+          : undefined
       workspace.value =
         saved !== undefined
           ? parseWorkspaceBackup(saved)
           : legacy !== undefined
             ? parseWorkspaceBackup(legacy)
-            : createWorkspace(await loadDefaultResume())
+            : createWorkspace(await loadDefaultResume(preset))
       workspace.value.variants = workspace.value.variants.map((variant) => ({
         ...variant,
         resume: mergeShsopWorkHistory(variant.resume),
@@ -152,7 +166,7 @@ export function useResume() {
     const id = activeVariant.value.id
     const document =
       activeVariant.value.kind === 'base'
-        ? await loadDefaultResume()
+        ? await loadDefaultResume(preset)
         : cloneResume(baseVariant.value.resume)
     const target = workspace.value.variants.find((item) => item.id === id)
     if (!target) return
