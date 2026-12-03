@@ -88,7 +88,7 @@ describe('Markdown safety and export', () => {
     for (const title of [
       '中软国际',
       '珠海爱蒲京软件',
-      '校园智慧跳绳小程序',
+      '校园智慧跳绳平台及小程序',
       '校园运动教学管理平台',
       '技能',
       '五邑大学',
