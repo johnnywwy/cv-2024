@@ -3,38 +3,7 @@ import DOMPurify from 'dompurify'
 import type { ResumeDocument, Project } from '../types/resume'
 
 const parser = new Marked({ gfm: true, breaks: true, renderer: { html: () => '' } })
-const highlightTerms = [
-  'LangGraph',
-  'StateGraph',
-  'pgvector',
-  'PostgreSQL',
-  'RAG',
-  'BM25',
-  'Rerank',
-  'HNSW',
-  'SSE',
-  'Zod',
-  'PII',
-  'React',
-  'TypeScript',
-  'NestJS',
-  'Nodejs',
-  'MongoDB',
-  'Redis',
-  'Docker',
-  'Nginx',
-  'BFF',
-  'CI/CD',
-  'OpenShift',
-  '微服务',
-  '配置化规则',
-  '4 类数据迁移场景',
-  '端到端交付',
-  '版本差异',
-  '历史数据',
-  '局部更新',
-  '跨系统状态不一致',
-]
+const highlightTerms = ['React']
 const highlightPattern = new RegExp(
   `(${highlightTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
   'g',
@@ -96,7 +65,15 @@ export function exportMarkdown(resume: ResumeDocument): string {
   return (
     [
       `# ${escape(p.name)}`,
-      [p.gender, p.age && `${p.age}岁`, p.role, p.location].filter(Boolean).map(escape).join(' | '),
+      [
+        p.gender,
+        p.age && (/^\d+$/.test(p.age.trim()) ? `${p.age.trim()}岁` : p.age.trim()),
+        p.role,
+        p.location,
+      ]
+        .filter(Boolean)
+        .map(escape)
+        .join(' | '),
       [
         p.phone && `手机：${p.phone}`,
         p.email && `邮箱：${p.email}`,

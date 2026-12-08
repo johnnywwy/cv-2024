@@ -15,8 +15,8 @@ export function projectResume(variant: ResumeVariant): ResumeDocument {
   return document
 }
 export function variantFilename(variant: ResumeVariant): string {
-  return [
-    variant.resume.profile.name || '简历',
-    variant.kind === 'target' ? variant.name : '基础简历',
-  ].join('-')
+  const person = variant.resume.profile.name || '简历'
+  if (variant.kind === 'target') return `${person}-${variant.name}`
+  const role = variant.resume.profile.role.replace(/工程师$/, '').replace(/\s+/g, '') || '简历'
+  return `${role}-5年-${person}`
 }

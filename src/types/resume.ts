@@ -80,26 +80,6 @@ export function updateSavedResume(document: ResumeDocument): ResumeDocument {
       }
     return job
   })
-  updated.projects = updated.projects.map((project) => {
-    if (project.id !== 'p-campus-sports') return project
-    let description = project.description
-    for (const term of [
-      '多组织、多身份权限体系',
-      'RBAC 与授权学校范围',
-      '批量导入导出',
-      '产权归属与临时使用关系分离',
-      '后台与移动端共用业务数据和校验规则',
-      'MQTT over WebSocket',
-      'Three.js',
-      '断线重连',
-      'Docker Compose',
-      'Cloudflare Tunnel',
-    ]) {
-      if (!description.includes(`==${term}==`))
-        description = description.replaceAll(term, `==${term}==`)
-    }
-    return { ...project, description }
-  })
   const generatedSkills =
     updated.skills.startsWith('- **前端开发**：熟练使用 React、Vue 3') &&
     updated.skills.includes('- **AI 辅助开发**：')

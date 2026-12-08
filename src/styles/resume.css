@@ -2,28 +2,28 @@
 .resume-paper {
   width: 210mm;
   min-height: 297mm;
-  padding: 15mm 16mm;
+  padding: 12mm 15mm;
   background: white;
   color: #354154;
-  font-size: var(--resume-font-size, 14px);
-  line-height: 1.7;
+  font-size: var(--resume-font-size, 13px);
+  line-height: 1.58;
   overflow-wrap: anywhere;
 }
 .resume-paper h1 {
-  font-size: 2.2em;
-  font-weight: 750;
-  letter-spacing: 0.06em;
+  font-size: 2.05em;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   color: #18243a;
   line-height: 1.25;
 }
 .resume-paper .resume-section-title {
-  margin: 1.65em 0 0.8em;
+  margin: 1.1em 0 0.5em;
   border-bottom: 1.5px solid var(--resume-color);
-  padding-bottom: 0.35em;
+  padding-bottom: 0.25em;
   color: var(--resume-color);
-  font-size: 1.18em;
+  font-size: 1.12em;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   break-after: avoid;
 }
 .resume-paper .entry-heading {
@@ -31,24 +31,24 @@
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.3em 1em;
-  margin-bottom: 0.3em;
+  gap: 0.25em 1em;
+  margin-bottom: 0.2em;
   break-after: avoid;
 }
 .resume-paper .entry-heading h3 {
   font-weight: 700;
   color: #233149;
-  font-size: 1.08em;
+  font-size: 1.05em;
 }
 .resume-paper .entry-heading time {
   color: #64748b;
   font-size: 0.88em;
 }
 .resume-paper .resume-entry {
-  margin-top: 1em;
+  margin-top: 0.7em;
 }
 .resume-paper .project-block {
-  margin: 0.8em 0 1.2em;
+  margin: 0.55em 0 0.8em;
 }
 .resume-paper .project-heading {
   font-size: 1em;
@@ -78,32 +78,32 @@
   overflow-wrap: anywhere;
 }
 .markdown-body p {
-  margin: 0.45em 0;
+  margin: 0.3em 0;
 }
 .markdown-body strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 .markdown-body mark {
   background: transparent;
   color: #ff6600;
-  font-weight: 500;
+  font-weight: 400;
 }
 .markdown-body em {
   font-style: italic;
 }
 .markdown-body ul {
   list-style: disc;
-  padding-left: 1.4em;
-  margin: 0.5em 0;
+  padding-left: 1.35em;
+  margin: 0.35em 0;
 }
 .markdown-body ol {
   list-style: decimal;
-  padding-left: 1.5em;
-  margin: 0.5em 0;
+  padding-left: 1.45em;
+  margin: 0.35em 0;
 }
 .markdown-body li {
   padding-left: 0.15em;
-  margin: 0.3em 0;
+  margin: 0.2em 0;
 }
 .markdown-body li p {
   margin: 0.15em 0;
@@ -145,7 +145,7 @@
 }
 @page {
   size: A4;
-  margin: 14mm 16mm;
+  margin: 11mm 14mm;
 }
 @media print {
   html,

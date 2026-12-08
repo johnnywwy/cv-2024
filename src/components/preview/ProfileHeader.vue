@@ -10,7 +10,12 @@ defineProps<{ profile: ResumeDocument['profile'] }>()
       <h1>{{ profile.name || '你的姓名' }}</h1>
       <p class="mt-2.5 text-[1.03em] tracking-wide text-slate-600">
         {{
-          [profile.gender, profile.age && `${profile.age}岁`, profile.role, profile.location]
+          [
+            profile.gender,
+            profile.age && (/^\d+$/.test(profile.age.trim()) ? `${profile.age.trim()}岁` : profile.age.trim()),
+            profile.role,
+            profile.location,
+          ]
             .filter(Boolean)
             .join(' ｜ ')
         }}

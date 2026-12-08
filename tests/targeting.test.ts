@@ -18,7 +18,7 @@ describe('targeted resumes', () => {
     expect(current.work[0].subtitle).toBe('AI 应用开发工程师')
     expect(current.work[0].period).toBe('2024 年 10 月 ~ 2026 年 9 月')
     expect(current.work[0].projects).toHaveLength(4)
-    expect(current.work[0].projects[0].tags).toContain('LangGraph')
+    expect(current.work[0].projects[1].description).toContain('LangGraph')
     expect(source.work).toHaveLength(2)
 
     const legacy = resumeSchema.parse(structuredClone(source))
@@ -117,6 +117,9 @@ describe('targeted resumes', () => {
     target.hiddenEntryIds = []
     expect(projectResume(target)).toEqual(source)
     expect(variantFilename(target)).toContain('甲 · 前端')
+    expect(variantFilename(createWorkspace(resumeSchema.parse(source)).variants[0])).toBe(
+      'AI应用开发-5年-吴文宇',
+    )
   })
   it('prepares evidence-based AI input without basic contact details or invented scores', () => {
     const target = createVariant(resumeSchema.parse(source), 'target', '目标公司', 'AI 应用开发岗位')
