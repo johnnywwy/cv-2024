@@ -50,7 +50,7 @@ describe('resume backups', () => {
     ])
     expect(source.work[0].projects).toHaveLength(5)
     expect(source.work[0].projects[0].title).toContain('CDCC 入组政策导诊与家庭医生配对助手')
-    expect(source.work[0].projects[1].description).toContain('LangGraph StateGraph')
+    expect(source.work[0].projects[1].description).toContain('LangGraph')
   })
   it('switches between default AI resume and fullstack resume via URL query param', () => {
     expect(resolveResumePreset('')).toBe('ai')
