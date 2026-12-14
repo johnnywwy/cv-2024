@@ -3,9 +3,7 @@ import type { ResumeDocument } from '../../types/resume'
 defineProps<{ profile: ResumeDocument['profile'] }>()
 </script>
 <template>
-  <header
-    class="profile-header flex items-start justify-between gap-6 border-b border-slate-100 pb-5"
-  >
+  <header class="profile-header flex items-start justify-between gap-6 pb-2">
     <div class="min-w-0">
       <h1>{{ profile.name || '你的姓名' }}</h1>
       <p class="mt-2.5 text-[1.03em] tracking-wide text-slate-600">
