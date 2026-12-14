@@ -53,7 +53,7 @@
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 跨会话长期记忆抽取：解决患者频繁新建对话框导致上下文断层的痛点，按 `patientId` 维度维护长期记忆库；日常对话结束后异步抽取过敏史、在服药物、每日血压血糖及生活习惯，经冲突合并写入 PostgreSQL 固定槽位，新开会话自动加载最新患者画像。\n\n2. 短期滑窗与周期摘要召回：单次会话保留近期原文作为短期记忆，跨天历史记录按周异步压缩摘要并入向量库，支持跨会话按需语义检索过往症状与用药反馈，解决跨月上下文膨胀，长周期会话 **Token 消耗降低约 50%**。",
+          "description": "1. 跨会话长期记忆抽取：解决患者频繁新建对话框导致上下文断层的痛点，基于 ==Mem0== 记忆管理架构按 `patientId` 维护独立长期记忆库；对话结束后经前置规则预筛并异步抽取过敏史、在服药、每日血压血糖及生活习惯，通过 ADD/UPDATE 冲突合并与原文证据校验写入 PostgreSQL，新开会话自动加载最新画像。\n\n2. 短期滑窗与周期摘要召回：单次会话保留近期原文作为短期记忆，跨天历史记录按周异步压缩摘要并入向量库，支持跨会话按需语义检索过往症状与用药反馈，解决跨月上下文膨胀，长周期会话 **Token 消耗降低约 50%**。",
           "url": ""
         },
         {
@@ -106,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- Python 与 AI 服务底座：具备扎实的 ==Python== 后端开发能力，熟练使用 ==FastAPI== 构建异步非阻塞 API 与 Pydantic 数据校验，熟悉 SSE 流式交互、WebSocket 实时通信及高性能服务治理。\n- RAG 全链路与知识库：深入理解 ==RAG== 架构，熟练掌握结构化表格防截断切片、Metadata 前置过滤、==pgvector== HNSW + BM25 混合检索与 ==Rerank== 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与安全合规：熟练掌握 ==LangGraph== 多节点状态机编排、分层记忆持久化与 ==interrupt()== 人机审批；熟悉正则 + NER 双向 PII 隐私脱敏与确定性危急值硬规则拦截。\n- Prompt 工程与线上治理：熟练运用 ==JSON Mode== 控制结构化输出，具备港式繁体与粤语医疗场景调优经验；熟悉 ==DeepSeek== / Qwen / OpenAI 接入、==Prefix Caching== 延迟优化、LLM-as-a-Judge 评测、Max Token 控本与三层容灾。\n- 全栈工程与 AI 研发提效：具备多年 Node.js / ==NestJS== / TypeScript 及 React / Vue 3 全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx / Linux / CI/CD；深度使用 ==Codex==、==Antigravity== 等 AI 编程工具赋能研发与测试。",
+  "skills": "- Python 与 AI 服务底座：具备扎实的 ==Python== 后端开发能力，熟练使用 ==FastAPI== 构建异步非阻塞 API 与 Pydantic 数据校验，熟悉 SSE 流式交互、WebSocket 实时通信及高性能服务治理。\n- RAG 全链路与知识库：深入理解 ==RAG== 架构，熟练掌握结构化表格防截断切片、Metadata 前置过滤、==pgvector== HNSW + BM25 混合检索与 ==Rerank== 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与安全合规：熟练掌握 ==LangGraph== 多节点状态机编排、基于 ==Mem0== 的分层记忆持久化与 ==interrupt()== 人机审批；熟悉正则 + NER 双向 PII 隐私脱敏与确定性危急值硬规则拦截。\n- Prompt 工程与线上治理：熟练运用 ==JSON Mode== 控制结构化输出，具备港式繁体与粤语医疗场景调优经验；熟悉 ==DeepSeek== / Qwen / OpenAI 接入、==Prefix Caching== 延迟优化、LLM-as-a-Judge 评测、Max Token 控本与三层容灾。\n- 全栈工程与 AI 研发提效：具备多年 Node.js / ==NestJS== / TypeScript 及 React / Vue 3 全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx / Linux / CI/CD；深度使用 ==Codex==、==Antigravity== 等 AI 编程工具赋能研发与测试。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13
