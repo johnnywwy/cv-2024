@@ -106,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- 后端与 AI 服务底座：具备扎实的 Python（FastAPI 异步非阻塞 API、Pydantic 数据验证）与 TypeScript（NestJS / Node.js）双栈后端开发能力，熟悉 SSE 流式交互、WebSocket 实时通信与高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 全链路架构，熟练掌握结构化/表格防截断切片、Metadata 前置过滤、pgvector（HNSW）+ BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 工作流与微调对齐：熟练掌握 LangGraph / StateGraph 状态机式多节点 Agent 编排、分层记忆持久化与人机协同审批（`interrupt()`）；熟悉 NER 隐私脱敏、ShareGPT 对齐语料构建及基于 LLaMA-Factory 的 LoRA（SFT）微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode / Structured Outputs 控制结构化输出，具备港式繁体/粤语及医疗垂类调优经验；熟悉 Prefix Caching / KV Cache 延迟优化、LLM-as-a-Judge 质检评测、Max Token 分级控本与三层容灾。\n- 全栈与基础设施：多年 React / Vue 3 大型前端与全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx（SSE 防缓冲调优）/ Linux / CI/CD。",
+  "skills": "- Python 与 AI 服务底座：具备扎实的 Python 后端开发能力，熟练使用 FastAPI 构建异步非阻塞 API 与 Pydantic 数据验证，熟悉 SSE 流式交互、WebSocket 实时通信与高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 全链路架构，熟练掌握结构化/表格防截断切片、Metadata 前置过滤、pgvector（HNSW）+ BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与微调对齐：熟练掌握 LangGraph / StateGraph 状态机式多节点 Agent 编排、分层记忆持久化与人机协同审批（`interrupt()`）；熟悉 NER 隐私脱敏、ShareGPT 对齐语料构建及基于 LLaMA-Factory 的 LoRA（SFT）微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode / Structured Outputs 控制结构化输出，具备港式繁体/粤语及医疗垂类调优经验；熟悉 DeepSeek / Qwen / OpenAI 等多模型接入、Prefix Caching 延迟优化、LLM-as-a-Judge 质检评测、Max Token 控本与三层容灾。\n- 全栈工程、运维与 AI 研发提效：保留多年 Node.js / NestJS / TypeScript 后端及 React / Vue 3 大型前端全栈交付能力，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx（SSE 调优）/ Linux / CI/CD；深度使用 Codex、Antigravity 等 AI 编程工具赋能研发、重构与自动化测试。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13
