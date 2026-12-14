@@ -3,14 +3,8 @@ import DOMPurify from 'dompurify'
 import type { ResumeDocument, Project } from '../types/resume'
 
 const parser = new Marked({ gfm: true, breaks: true, renderer: { html: () => '' } })
-const highlightTerms = ['React']
-const highlightPattern = new RegExp(
-  `(${highlightTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`,
-  'g',
-)
 function addHighlights(html: string): string {
-  const withExplicitMarks = html.replace(/==([^=\n]+)==/g, '<mark>$1</mark>')
-  return withExplicitMarks.replace(highlightPattern, '<mark>$1</mark>')
+  return html.replace(/==([^=\n]+)==/g, '<mark>$1</mark>')
 }
 export function renderMarkdown(markdown: string, highlight = true): string {
   const html = parser.parse(markdown, { async: false })

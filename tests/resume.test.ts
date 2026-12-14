@@ -91,7 +91,7 @@ describe('resume backups', () => {
 describe('Markdown safety and export', () => {
   it('renders supported formatting while dropping HTML and unsafe links', () => {
     const html = renderMarkdown(
-      '**加粗** React\n\n1. 项目\n\n[安全](https://example.com)\n\n[坏链接](javascript:alert(1))\n\n<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>',
+      '**加粗** ==React==\n\n1. 项目\n\n[安全](https://example.com)\n\n[坏链接](javascript:alert(1))\n\n<script>alert(1)</script>\n\n<img src=x onerror=alert(1)>',
     )
     expect(html).toContain('<strong>加粗</strong>')
     expect(html).toContain('<mark>React</mark>')
