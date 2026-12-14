@@ -27,51 +27,51 @@
       "title": "中软国际 / 珠海爱蒲京软件",
       "subtitle": "AI 应用开发工程师",
       "period": "2024 年 10 月 ~ 2026 年 10 月",
-      "description": "业务总览（SHSOP / 香港 CDCC 慢病共治平台 AI 化升级）：面向香港政府 45 岁以上三高人群推行的慢病共治综合平台，打通 18 区地区康健中心（DHC）、私家家庭医生与患者的跨机构协同。在跨职能研发小组中担任核心 AI 开发，从 0 到 1 推进「C 端导诊服务 → 院外运营随访 → 临床内容生产 → 内部服务质检 → 底层数据与评测底座」全业务链路 AI 工程落地：",
+      "description": "面向香港政府 45 岁以上三高人群推行的 SHSOP / CDCC 慢病共治综合平台，打通 18 区地区康健中心 DHC、私家家庭医生与患者的跨机构协同。在跨职能研发小组中担任核心 AI 开发，从 0 到 1 负责导诊服务、院外随访、临床文书生产、服务质检及底层数据评测等核心 AI 链路落地。",
       "projects": [
         {
           "id": "p-cdcc-triage",
-          "title": "CDCC 智能政策导诊与家庭医生配对助手（C 端 AI 服务）",
+          "title": "CDCC 入组政策导诊与家庭医生配对助手",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 高精度医疗 RAG 引擎：针对政策条款、临床指南与资助药单中的复杂表格与版本迭代，采用自定义结构化切片 + Metadata 标签前置过滤（按生效状态、18 区、药类过滤）构建 pgvector HNSW 混合检索库，结合 BM25 动态权重与 Rerank 重排提升专业药名召回，==查询 P90 < 200ms==。\n\n2. 工具编排与 TTFT 优化：基于 LangGraph 编排工具调用与 Zod 强类型校验，实时查询 18 区 DHC 名额、私家医生配额与共付额并缺参合并追问（==参数提取准确率 96%==）；通过固定 System Prompt 与检索片段顺序触发 Prefix Caching / KV Cache，配合 SSE 流式输出，将复杂 RAG 首字延迟（TTFT）压至 ==1.5s 以内==。",
+          "description": "1. 医疗 RAG 检索构建：针对政策条款、临床指南与资助药单中的复杂表格和版本迭代，采用结构化防截断切片与 Metadata 前置过滤，基于 pgvector HNSW + BM25 混合检索与 Rerank 重排提升药名召回，==查询 P90 < 200ms==。\n\n2. 多工具编排与参数校验：基于 LangGraph 编排工具调用并接入 Zod 强类型校验，结合缺参合并追问实时查询 18 区 DHC 名额、私家医生配额与共付额，==参数提取准确率达 96%==。\n\n3. 首字延迟优化：通过固定 System Prompt 与检索片段顺序触发 Prefix Caching 与 KV Cache，配合 SSE 流式输出串联核验、查名额与推荐全链路，==首字延迟压至 1.5s 以内==。",
           "url": ""
         },
         {
           "id": "p-cdcc-agent",
-          "title": "院外慢病长周期随访与 DHC 运营协同 Agent（运营增长）",
+          "title": "院外慢病长周期随访与临床协同 Agent",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 多智能体协同编排：基于 LangGraph StateGraph 拆解“指标趋势监测 → 漏服药识别追问 → 风险分级派单”独立子流程（设 12 步上限防死循环），自动触发 DHC 个案经理干预处理，减轻人工随访运营压力。\n\n2. 长周期分层记忆与 HITL 审批闭环：将过敏史、在服药物等核心医疗事实固定槽位注入，日常随访定期异步摘要持久化至 PostgreSQL，**长周期会话 Token 消耗降低约 50%**；针对调药建议、公立医院转介（Referral）等高风险写操作通过 `interrupt()` 挂起并经 SSE 推送审批卡片至 React 端，实现 ==100% 医生确认后落库==。",
+          "description": "1. 有状态随访编排：基于 LangGraph StateGraph 拆解指标趋势监测、漏服药追问与风险分级派单子流程，设定 12 步上限防止死循环，异常指标自动同步 DHC 个案经理跟进。\n\n2. 分层记忆持久化：将过敏史与在服药物作为固定槽位注入上下文，日常随访记录定期异步摘要落库 PostgreSQL，解决跨月上下文膨胀，**长周期会话 Token 消耗降低约 50%**。\n\n3. 高风险人工审批闭环：针对调药建议与公立医院转介等高风险写操作，通过 `interrupt()` 挂起工作流并经 SSE 推送审批卡片至 React 端，实现 ==100% 医生确认后落库==。",
           "url": ""
         },
         {
           "id": "p-cdcc-content",
-          "title": "临床文书与个性化宣教 AI 生产流水线（内容生产）",
+          "title": "临床文书与个性化患教内容生产流水线",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 结构化临床文书生成：结合 JSON Mode / Structured Outputs 与 Schema 强校验，将跨机构零散的护理笔记与化验记录自动转化为标准接诊简报及转介表单（Referral Form），强制绑定原始记录溯源引用，医护复诊前文书整理耗时由十余分钟压缩至秒级。\n\n2. 千人千面患教内容生产：依据患者三高分型、在服药单与饮食习惯，自动生成适配港式繁体与通俗口语的个性化控糖降压宣教卡片及用药提醒模板，替代人工重复编写，内容生产与审核周期由天级缩短至小时级。",
+          "description": "1. 结构化临床文书生成：结合 JSON Mode 与 Schema 强校验，将跨机构零散护理笔记和化验记录自动转为标准接诊简报与转介单，强制附带原始记录溯源引用，文书整理耗时由十余分钟缩至秒级。\n\n2. 个性化患教内容生成：依据患者三高分型、在服药单与饮食习惯，自动生成适配港式繁体与通俗口语的控糖降压宣教卡片和用药提醒，内容生产与审核周期由天级缩短至小时级。",
           "url": ""
         },
         {
           "id": "p-cdcc-qa",
-          "title": "DHC 咨询与临床随访 AI 质检考核系统（内部赋能）",
+          "title": "DHC 服务咨询与随访 AI 质检系统",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 全量自动化质检评分：针对 18 区 DHC 客服/护士服务口径不一、传统人工抽检覆盖率不足 5% 的痛点，搭建“确定性红线规则 + LLM-as-a-Judge”多维质检流水线，对历史咨询与随访记录全量自动评估（政策口径准确性、过敏史/危急值漏问校验、沟通同理心评分）。\n\n2. 负样本沉淀与辅助培训：自动归类低分与违规案例，生成周度质检看板与标准话术改进建议供 DHC 团队复盘培训，人工质检成本降低约 80%，服务合规一致性显著提升。",
+          "description": "1. 全量自动化质检：针对 18 区客服与护士服务口径不一、人工抽检覆盖不足 5% 的痛点，结合红线规则与 LLM-as-a-Judge 对历史咨询和随访记录做全量评分，覆盖政策口径、过敏史漏问与同理心维度。\n\n2. 负样本归因与培训：自动聚合低分及违规记录并输出周度质检看板与改进话术，辅助 DHC 团队复盘培训，人工质检成本降低约 80%。",
           "url": ""
         },
         {
           "id": "p-cdcc-platform",
-          "title": "CDCC 医疗 AI 数据中台与模型评测治理平台（底层底座）",
+          "title": "CDCC 医疗 AI 数据安全与评测治理平台",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 医疗合规网关与安全红线：基于 Python FastAPI + Pydantic 与 NestJS 网关协同落地正则 + NER 双向 PII 脱敏（屏蔽姓名、HKID、联系方式，映射存 Redis 短 TTL 实时流式还原）确保原始隐私不出内网；前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 精细化控本、容灾与对齐微调：落地双模型动态路由 + Max Token 分级控制 + “主模型 → 备用模型 → 静态兜底”三层熔断，**保障 99.5%+ 可用性且推理成本降低约 40%**；结合黄金测试集回归、全链路 `traceId` 审计与负样本反哺 Prompt 重构，沉淀高质量 ShareGPT 格式医疗对齐语料支撑 LoRA（SFT）垂类小模型微调。",
+          "description": "1. 隐私脱敏与危急值拦截：基于 Python FastAPI + Pydantic 与 NestJS 网关协同落地正则 + NER 双向 PII 脱敏，映射存 Redis 短 TTL 流式还原确保隐私不出内网；前置血压与血糖危急值硬规则短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 动态路由与三层容灾：落地双模型动态路由、Max Token 分级控制与“主模型 → 备用模型 → 静态兜底”三层熔断机制，**保障 99.5%+ 可用性且推理成本降低约 40%**。\n\n3. 评测审计与对齐微调：沉淀黄金测试集并执行发版前全量回归，将模型、Token 与耗时写入 PostgreSQL 支持按 `traceId` 分钟级排障；基于负样本反哺 Prompt 重构并沉淀 ShareGPT 格式医疗语料，支撑 LoRA 垂类微调。",
           "url": ""
         }
       ]
@@ -85,7 +85,7 @@
       "projects": [
         {
           "id": "p-rope",
-          "title": "智慧体育与校园跳绳云平台（Web 后台 + 小程序）",
+          "title": "智慧体育与校园跳绳云平台",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -106,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- Python 与 AI 服务底座：具备扎实的 Python 后端开发能力，熟练使用 FastAPI 构建异步非阻塞 API 与 Pydantic 数据验证，熟悉 SSE 流式交互、WebSocket 实时通信与高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 全链路架构，熟练掌握结构化/表格防截断切片、Metadata 前置过滤、pgvector（HNSW）+ BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与微调对齐：熟练掌握 LangGraph / StateGraph 状态机式多节点 Agent 编排、分层记忆持久化与人机协同审批（`interrupt()`）；熟悉 NER 隐私脱敏、ShareGPT 对齐语料构建及基于 LLaMA-Factory 的 LoRA（SFT）微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode / Structured Outputs 控制结构化输出，具备港式繁体/粤语及医疗垂类调优经验；熟悉 DeepSeek / Qwen / OpenAI 等多模型接入、Prefix Caching 延迟优化、LLM-as-a-Judge 质检评测、Max Token 控本与三层容灾。\n- 全栈工程、运维与 AI 研发提效：保留多年 Node.js / NestJS / TypeScript 后端及 React / Vue 3 大型前端全栈交付能力，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx（SSE 调优）/ Linux / CI/CD；深度使用 Codex、Antigravity 等 AI 编程工具赋能研发、重构与自动化测试。",
+  "skills": "- Python 与 AI 服务底座：具备扎实的 Python 后端开发能力，熟练使用 FastAPI 构建异步非阻塞 API 与 Pydantic 数据校验，熟悉 SSE 流式交互、WebSocket 实时通信及高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 架构，熟练掌握结构化表格防截断切片、Metadata 前置过滤、pgvector HNSW + BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与微调对齐：熟练掌握 LangGraph / StateGraph 多节点状态机编排、分层记忆持久化与 `interrupt()` 人机审批；熟悉 NER 隐私脱敏、ShareGPT 语料构建及 LLaMA-Factory LoRA 微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode 控制结构化输出，具备港式繁体与粤语医疗场景调优经验；熟悉 DeepSeek / Qwen / OpenAI 接入、Prefix Caching 延迟优化、LLM-as-a-Judge 评测、Max Token 控本与三层容灾。\n- 全栈工程与 AI 研发提效：保留多年 Node.js / NestJS / TypeScript 及 React / Vue 3 全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx / Linux / CI/CD；深度使用 Codex、Antigravity 等 AI 编程工具赋能研发与测试。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13

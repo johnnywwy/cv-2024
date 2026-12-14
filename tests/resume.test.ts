@@ -49,7 +49,7 @@ describe('resume backups', () => {
       '广州华夏汇海科技有限公司',
     ])
     expect(source.work[0].projects).toHaveLength(5)
-    expect(source.work[0].projects[0].title).toContain('CDCC 智能政策导诊与家庭医生配对助手')
+    expect(source.work[0].projects[0].title).toContain('CDCC 入组政策导诊与家庭医生配对助手')
     expect(source.work[0].projects[1].description).toContain('LangGraph StateGraph')
   })
   it('switches between default AI resume and fullstack resume via URL query param', () => {
@@ -104,7 +104,7 @@ describe('Markdown safety and export', () => {
     for (const title of [
       '中软国际',
       '珠海爱蒲京软件',
-      '智慧体育与校园跳绳云平台（Web 后台 + 小程序）',
+      '智慧体育与校园跳绳云平台',
       '校园运动教学管理平台',
       '技能',
       '五邑大学',
