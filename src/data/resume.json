@@ -71,7 +71,7 @@
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 隐私脱敏与危急值拦截：基于 Python FastAPI + Pydantic 与 NestJS 网关协同落地正则 + NER 双向 PII 脱敏，映射存 Redis 短 TTL 流式还原确保隐私不出内网；前置血压与血糖危急值硬规则短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 动态路由与三层容灾：落地双模型动态路由、Max Token 分级控制与“主模型 → 备用模型 → 静态兜底”三层熔断机制，**保障 99.5%+ 可用性且推理成本降低约 40%**。\n\n3. 评测审计与对齐微调：沉淀黄金测试集并执行发版前全量回归，将模型、Token 与耗时写入 PostgreSQL 支持按 `traceId` 分钟级排障；基于负样本反哺 Prompt 重构并沉淀 ShareGPT 格式医疗语料，支撑 LoRA 垂类微调。",
+          "description": "1. 隐私脱敏与危急值拦截：基于 Python FastAPI + Pydantic 与 NestJS 网关协同落地正则 + NER 双向 PII 脱敏，映射存 Redis 短 TTL 流式还原确保隐私不出内网；前置血压与血糖危急值硬规则短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 动态路由与三层容灾：落地双模型动态路由、Max Token 分级控制与“主模型 → 备用模型 → 静态兜底”三层熔断机制，**保障 99.5%+ 可用性且推理成本降低约 40%**。\n\n3. 评测审计与持续迭代：沉淀黄金测试集并执行发版前全量回归，将模型、Token 与耗时写入 PostgreSQL 支持按 `traceId` 分钟级排障；基于负样本归因反哺 Prompt 重构与知识库纠偏，形成持续优化闭环。",
           "url": ""
         }
       ]
@@ -106,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- Python 与 AI 服务底座：具备扎实的 Python 后端开发能力，熟练使用 FastAPI 构建异步非阻塞 API 与 Pydantic 数据校验，熟悉 SSE 流式交互、WebSocket 实时通信及高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 架构，熟练掌握结构化表格防截断切片、Metadata 前置过滤、pgvector HNSW + BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与微调对齐：熟练掌握 LangGraph / StateGraph 多节点状态机编排、分层记忆持久化与 `interrupt()` 人机审批；熟悉 NER 隐私脱敏、ShareGPT 语料构建及 LLaMA-Factory LoRA 微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode 控制结构化输出，具备港式繁体与粤语医疗场景调优经验；熟悉 DeepSeek / Qwen / OpenAI 接入、Prefix Caching 延迟优化、LLM-as-a-Judge 评测、Max Token 控本与三层容灾。\n- 全栈工程与 AI 研发提效：保留多年 Node.js / NestJS / TypeScript 及 React / Vue 3 全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx / Linux / CI/CD；深度使用 Codex、Antigravity 等 AI 编程工具赋能研发与测试。",
+  "skills": "- Python 与 AI 服务底座：具备扎实的 Python 后端开发能力，熟练使用 FastAPI 构建异步非阻塞 API 与 Pydantic 数据校验，熟悉 SSE 流式交互、WebSocket 实时通信及高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 架构，熟练掌握结构化表格防截断切片、Metadata 前置过滤、pgvector HNSW + BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 编排与安全合规：熟练掌握 LangGraph / StateGraph 多节点状态机编排、分层记忆持久化与 `interrupt()` 人机审批；熟悉正则 + NER 双向 PII 隐私脱敏与确定性危急值硬规则拦截。\n- Prompt 工程与线上治理：熟练运用 JSON Mode 控制结构化输出，具备港式繁体与粤语医疗场景调优经验；熟悉 DeepSeek / Qwen / OpenAI 接入、Prefix Caching 延迟优化、LLM-as-a-Judge 评测、Max Token 控本与三层容灾。\n- 全栈工程与 AI 研发提效：保留多年 Node.js / NestJS / TypeScript 及 React / Vue 3 全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx / Linux / CI/CD；深度使用 Codex、Antigravity 等 AI 编程工具赋能研发与测试。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13
