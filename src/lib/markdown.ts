@@ -84,16 +84,6 @@ export function exportMarkdown(resume: ResumeDocument): string {
         .join(' | '),
       resume.skills ? '## 专业技能' : '',
       resume.skills,
-      resume.education.length ? '## 学历' : '',
-      ...resume.education.map((e) =>
-        [
-          `### ${escape(e.title)}`,
-          [e.subtitle, e.period].filter(Boolean).map(escape).join(' · '),
-          e.description,
-        ]
-          .filter(Boolean)
-          .join('\n\n'),
-      ),
       resume.work.length ? '## 工作经历' : '',
       ...resume.work.map((job) =>
         [
@@ -107,6 +97,16 @@ export function exportMarkdown(resume: ResumeDocument): string {
       ),
       resume.projects.length ? '## 个人项目' : '',
       ...resume.projects.map((p) => projectMarkdown(p, 3)),
+      resume.education.length ? '## 学历' : '',
+      ...resume.education.map((e) =>
+        [
+          `### ${escape(e.title)}`,
+          [e.subtitle, e.period].filter(Boolean).map(escape).join(' · '),
+          e.description,
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
+      ),
     ]
       .filter(Boolean)
       .join('\n\n') + '\n'

@@ -12,7 +12,6 @@ defineProps<{ resume: ResumeDocument }>()
   <ResumeSection v-if="resume.skills" title="专业技能">
     <MarkdownContent :content="resume.skills" />
   </ResumeSection>
-  <EntrySection title="学历" :entries="resume.education" />
   <EntrySection title="工作经历" :entries="resume.work">
     <template #default="{ item }">
       <ProjectPreview v-for="project in item.projects" :key="project.id" :project="project" />
@@ -21,4 +20,5 @@ defineProps<{ resume: ResumeDocument }>()
   <ResumeSection v-if="resume.projects.length" title="个人项目">
     <ProjectPreview v-for="project in resume.projects" :key="project.id" :project="project" />
   </ResumeSection>
+  <EntrySection title="学历" :entries="resume.education" />
 </template>

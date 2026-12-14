@@ -71,7 +71,7 @@
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 医疗合规网关与安全红线：网关层落地正则 + NER 双向 PII 脱敏（屏蔽姓名、HKID、联系方式，映射存 Redis 短 TTL 实时流式还原）确保原始隐私不出内网；前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 精细化控本、容灾与对齐微调：落地双模型动态路由 + Max Token 分级控制 + “主模型 → 备用模型 → 静态兜底”三层熔断，**保障 99.5%+ 可用性且推理成本降低约 40%**；结合黄金测试集回归、全链路 `traceId` 审计与负样本反哺 Prompt 重构，沉淀高质量医疗对齐数据（SFT 数据集）支撑垂类小模型微调。",
+          "description": "1. 医疗合规网关与安全红线：基于 Python FastAPI + Pydantic 与 NestJS 网关协同落地正则 + NER 双向 PII 脱敏（屏蔽姓名、HKID、联系方式，映射存 Redis 短 TTL 实时流式还原）确保原始隐私不出内网；前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 精细化控本、容灾与对齐微调：落地双模型动态路由 + Max Token 分级控制 + “主模型 → 备用模型 → 静态兜底”三层熔断，**保障 99.5%+ 可用性且推理成本降低约 40%**；结合黄金测试集回归、全链路 `traceId` 审计与负样本反哺 Prompt 重构，沉淀高质量 ShareGPT 格式医疗对齐语料支撑 LoRA（SFT）垂类小模型微调。",
           "url": ""
         }
       ]
@@ -106,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- AI 应用开发：LangGraph / StateGraph、Function Calling（Zod 校验）、JSON Mode 结构化输出、RAG（pgvector HNSW、Metadata 过滤、BM25 混合检索、Rerank）、分层记忆与人机协同（`interrupt()`）。\n- AI 工程与治理：Prefix Caching / KV Cache 延迟优化、网关层 PII 脱敏与危急值拦截、LLM-as-a-Judge 质检评测、Max Token 分级控本、全链路 `traceId` 审计与三层容灾。\n- 全栈开发：TypeScript / NestJS / Node.js / React / Vue 3，具备 SSE 流式交互、WebSocket 实时通信及复杂业务端到端交付经验。\n- 数据库与运维：PostgreSQL（pgvector）/ Redis / MySQL / MongoDB；Docker / Nginx（SSE 调优）/ Linux / CI/CD。",
+  "skills": "- 后端与 AI 服务底座：具备扎实的 Python（FastAPI 异步非阻塞 API、Pydantic 数据验证）与 TypeScript（NestJS / Node.js）双栈后端开发能力，熟悉 SSE 流式交互、WebSocket 实时通信与高性能服务治理。\n- RAG 全链路与知识库：深入理解 RAG 全链路架构，熟练掌握结构化/表格防截断切片、Metadata 前置过滤、pgvector（HNSW）+ BM25 混合检索与 Rerank 重排，具备高可用医疗知识库从 0 到 1 落地经验。\n- Agent 工作流与微调对齐：熟练掌握 LangGraph / StateGraph 状态机式多节点 Agent 编排、分层记忆持久化与人机协同审批（`interrupt()`）；熟悉 NER 隐私脱敏、ShareGPT 对齐语料构建及基于 LLaMA-Factory 的 LoRA（SFT）微调流程。\n- Prompt 工程与线上治理：熟练运用 JSON Mode / Structured Outputs 控制结构化输出，具备港式繁体/粤语及医疗垂类调优经验；熟悉 Prefix Caching / KV Cache 延迟优化、LLM-as-a-Judge 质检评测、Max Token 分级控本与三层容灾。\n- 全栈与基础设施：多年 React / Vue 3 大型前端与全栈交付经验，熟悉 PostgreSQL / Redis / MySQL / MongoDB 及 Docker / Nginx（SSE 防缓冲调优）/ Linux / CI/CD。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13
