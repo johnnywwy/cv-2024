@@ -31,7 +31,7 @@
       "projects": [
         {
           "id": "p-cdcc-triage",
-          "title": "CDCC 入组政策导诊与家庭医生配对助手",
+          "title": "1. CDCC 入组政策导诊与家庭医生配对助手",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -40,7 +40,7 @@
         },
         {
           "id": "p-cdcc-agent",
-          "title": "院外慢病长周期随访与临床协同 Agent",
+          "title": "2. 院外慢病长周期随访与临床协同 Agent",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -49,7 +49,7 @@
         },
         {
           "id": "p-cdcc-memory",
-          "title": "患者跨会话长短期记忆与健康档案系统",
+          "title": "3. 患者跨会话长短期记忆与健康档案系统",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -58,7 +58,7 @@
         },
         {
           "id": "p-cdcc-qa",
-          "title": "DHC 服务咨询与随访 AI 质检系统",
+          "title": "4. DHC 服务咨询与随访 AI 质检系统",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -67,7 +67,7 @@
         },
         {
           "id": "p-cdcc-platform",
-          "title": "CDCC 医疗 AI 数据安全与评测治理平台",
+          "title": "5. CDCC 医疗 AI 数据安全与评测治理平台",
           "subtitle": "",
           "period": "",
           "tags": "",
@@ -79,7 +79,7 @@
     {
       "id": "job-guangzhou",
       "title": "广州华夏汇海科技有限公司",
-      "subtitle": "前端 / 全栈开发工程师",
+      "subtitle": "全栈开发工程师",
       "period": "2021 年 7 月 ~ 2024 年 9 月",
       "description": "",
       "projects": [
