@@ -27,42 +27,51 @@
       "title": "中软国际 / 珠海爱蒲京软件",
       "subtitle": "AI 应用开发工程师",
       "period": "2024 年 10 月 ~ 2026 年 9 月",
-      "description": "平台架构总览（SHSOP / 香港 CDCC 慢病共治 AI 平台）：面向香港政府 45 岁以上三高人群推行的慢病共治综合平台，打通 18 区地区康健中心（DHC）、私家家庭医生与患者的跨机构协同。在跨职能研发小组中担任核心 AI 开发，从 0 到 1 主导平台「应用层（导诊 + 临床随访）→ 数据层（合规网关 + RAG）→ 治理层（评测审计 + 容灾）」四大子系统架构设计与工程落地：",
+      "description": "业务总览（SHSOP / 香港 CDCC 慢病共治平台 AI 化升级）：面向香港政府 45 岁以上三高人群推行的慢病共治综合平台，打通 18 区地区康健中心（DHC）、私家家庭医生与患者的跨机构协同。在跨职能研发小组中担任核心 AI 开发，从 0 到 1 推进「C 端导诊服务 → 院外运营随访 → 临床内容生产 → 内部服务质检 → 底层数据与评测底座」全业务链路 AI 工程落地：",
       "projects": [
         {
           "id": "p-cdcc-triage",
-          "title": "【应用层 · 导诊】CDCC 入组政策导诊与家庭医生配对系统",
+          "title": "CDCC 智能政策导诊与家庭医生配对助手（C 端 AI 服务）",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 多工具路由与参数校验：面向市民入组咨询与配对场景，基于 LangGraph 编排工具调用并结合 Zod 强类型校验与缺参合并追问，实时查询 18 区 DHC 预约名额、私家医生剩余配额及共付额（Co-payment），==参数提取准确率达 96%==。\n\n2. 政策溯源与流式体验：对接数据层政策知识库，检索 Top-K 条款拼装上下文并强制附带出处引用，基于 SSE 自动串联“政策核验 → 名额查询 → 医生推荐”链路，==首字延迟（TTFT）控制在 1.5s 以内==。",
+          "description": "1. 高精度医疗 RAG 引擎：针对政策条款、临床指南与资助药单中的复杂表格与版本迭代，采用自定义结构化切片 + Metadata 标签前置过滤（按生效状态、18 区、药类过滤）构建 pgvector HNSW 混合检索库，结合 BM25 动态权重与 Rerank 重排提升专业药名召回，==查询 P90 < 200ms==。\n\n2. 工具编排与 TTFT 优化：基于 LangGraph 编排工具调用与 Zod 强类型校验，实时查询 18 区 DHC 名额、私家医生配额与共付额并缺参合并追问（==参数提取准确率 96%==）；通过固定 System Prompt 与检索片段顺序触发 Prefix Caching / KV Cache，配合 SSE 流式输出，将复杂 RAG 首字延迟（TTFT）压至 ==1.5s 以内==。",
           "url": ""
         },
         {
           "id": "p-cdcc-agent",
-          "title": "【应用层 · 临床】院外慢病长周期随访与临床协同 Agent",
+          "title": "院外慢病长周期随访与 DHC 运营协同 Agent（运营增长）",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 有状态工作流编排：基于 LangGraph StateGraph 构建院外随访工作流并设最大循环步数（12 步）防死循环，持续追踪血压、血糖及 HbA1c 趋势，识别连续异常或疑似漏服药风险并主动追问、同步 DHC 个案经理。\n\n2. 分层记忆持久化：针对跨月随访上下文膨胀痛点，将过敏史、在服药物等核心医疗事实固定槽位注入，日常随访定期异步摘要持久化至 PostgreSQL，**长周期会话 Token 消耗降低约 50%**。\n\n3. 人机协同审批闭环（HITL）：复诊前自动聚合跨机构化验与护理记录，结合资助药单流式生成带溯源引用的接诊简报；对调药建议、转介公立医院（Referral）等高风险写操作通过 `interrupt()` 挂起并经 SSE 推送审批卡片至 React 端，实现 ==100% 医生确认后落库==。",
+          "description": "1. 多智能体协同编排：基于 LangGraph StateGraph 拆解“指标趋势监测 → 漏服药识别追问 → 风险分级派单”独立子流程（设 12 步上限防死循环），自动触发 DHC 个案经理干预处理，减轻人工随访运营压力。\n\n2. 长周期分层记忆与 HITL 审批闭环：将过敏史、在服药物等核心医疗事实固定槽位注入，日常随访定期异步摘要持久化至 PostgreSQL，**长周期会话 Token 消耗降低约 50%**；针对调药建议、公立医院转介（Referral）等高风险写操作通过 `interrupt()` 挂起并经 SSE 推送审批卡片至 React 端，实现 ==100% 医生确认后落库==。",
           "url": ""
         },
         {
-          "id": "p-cdcc-data",
-          "title": "【数据层 · 合规与 RAG】CDCC 医疗数据中台与知识库流水线",
+          "id": "p-cdcc-content",
+          "title": "临床文书与个性化宣教 AI 生产流水线（内容生产）",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 双向 PII 脱敏网关：搭建多源医疗数据接入清洗流水线，在网关层落地正则 + NER 双向脱敏（屏蔽姓名、香港身份证号、联系方式，映射关系存 Redis 短 TTL 实时流式还原），确保原始隐私不出内网。\n\n2. 高精度混合检索 RAG：覆盖政策条款、临床路径及资助基本药物清单，按条款层级结构化切片建 pgvector HNSW 索引，结合 BM25 + 向量混合检索（RRF）与 Rerank 重排提升专业药名召回精度，==查询 P90 延迟 < 200ms==。\n\n3. 危急值硬规则短路拦截：在网关层前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路拦截并触发急诊指引，==危急值拦截率达 100%==。",
+          "description": "1. 结构化临床文书生成：结合 JSON Mode / Structured Outputs 与 Schema 强校验，将跨机构零散的护理笔记与化验记录自动转化为标准接诊简报及转介表单（Referral Form），强制绑定原始记录溯源引用，医护复诊前文书整理耗时由十余分钟压缩至秒级。\n\n2. 千人千面患教内容生产：依据患者三高分型、在服药单与饮食习惯，自动生成适配港式繁体与通俗口语的个性化控糖降压宣教卡片及用药提醒模板，替代人工重复编写，内容生产与审核周期由天级缩短至小时级。",
           "url": ""
         },
         {
-          "id": "p-cdcc-eval",
-          "title": "【治理层 · 评测与容灾】AI 评测、全链路审计与容灾中台",
+          "id": "p-cdcc-qa",
+          "title": "DHC 咨询与临床随访 AI 质检考核系统（内部赋能）",
           "subtitle": "",
           "period": "",
           "tags": "",
-          "description": "1. 自动化评测与全链路审计：沉淀覆盖高频咨询、政策边界与危急值红线的黄金测试集，发版前跑全量回归（硬指标代码校验 + LLM-as-a-Judge 忠实度与幻觉评分）并配线上每日抽样告警；将模型名、Token、耗时与降级状态写入 PostgreSQL，支持按 `traceId` 分钟级排障与按日成本核算。\n\n2. 动态路由与三层容灾：按任务复杂度路由（复杂随访走主力模型，参数提取走轻量模型），落地“主模型 → 备用模型 → 静态兜底”与 30s 超时熔断，完成 Docker 部署及 Nginx SSE 防缓冲调优，**保障上游抖动下 99.5%+ 可用性且推理成本降低约 40%**。",
+          "description": "1. 全量自动化质检评分：针对 18 区 DHC 客服/护士服务口径不一、传统人工抽检覆盖率不足 5% 的痛点，搭建“确定性红线规则 + LLM-as-a-Judge”多维质检流水线，对历史咨询与随访记录全量自动评估（政策口径准确性、过敏史/危急值漏问校验、沟通同理心评分）。\n\n2. 负样本沉淀与辅助培训：自动归类低分与违规案例，生成周度质检看板与标准话术改进建议供 DHC 团队复盘培训，人工质检成本降低约 80%，服务合规一致性显著提升。",
+          "url": ""
+        },
+        {
+          "id": "p-cdcc-platform",
+          "title": "CDCC 医疗 AI 数据中台与模型评测治理平台（底层底座）",
+          "subtitle": "",
+          "period": "",
+          "tags": "",
+          "description": "1. 医疗合规网关与安全红线：网关层落地正则 + NER 双向 PII 脱敏（屏蔽姓名、HKID、联系方式，映射存 Redis 短 TTL 实时流式还原）确保原始隐私不出内网；前置血压/血糖危急值确定性硬规则引擎，命中高危阈值直接短路触发急诊指引，==危急值拦截率达 100%==。\n\n2. 精细化控本、容灾与对齐微调：落地双模型动态路由 + Max Token 分级控制 + “主模型 → 备用模型 → 静态兜底”三层熔断，**保障 99.5%+ 可用性且推理成本降低约 40%**；结合黄金测试集回归、全链路 `traceId` 审计与负样本反哺 Prompt 重构，沉淀高质量医疗对齐数据（SFT 数据集）支撑垂类小模型微调。",
           "url": ""
         }
       ]
@@ -97,7 +106,7 @@
       "url": "https://sports.johnnywwy.com/"
     }
   ],
-  "skills": "- AI 应用开发：LangGraph / StateGraph、Function Calling（Zod 校验）、RAG（pgvector HNSW、BM25 混合检索、Rerank）、分层记忆与人机协同（`interrupt()`）。\n- AI 工程与治理：网关层 PII 脱敏、危急值规则拦截、LLM-as-a-Judge 自动化评测、全链路 `traceId` 审计、多模型动态路由与熔断降级。\n- 全栈开发：TypeScript / NestJS / Node.js / React / Vue 3，具备 SSE 流式交互、WebSocket 实时通信及复杂业务端到端交付经验。\n- 数据库与运维：PostgreSQL（pgvector）/ Redis / MySQL / MongoDB；Docker / Nginx（SSE 调优）/ Linux / CI/CD。",
+  "skills": "- AI 应用开发：LangGraph / StateGraph、Function Calling（Zod 校验）、JSON Mode 结构化输出、RAG（pgvector HNSW、Metadata 过滤、BM25 混合检索、Rerank）、分层记忆与人机协同（`interrupt()`）。\n- AI 工程与治理：Prefix Caching / KV Cache 延迟优化、网关层 PII 脱敏与危急值拦截、LLM-as-a-Judge 质检评测、Max Token 分级控本、全链路 `traceId` 审计与三层容灾。\n- 全栈开发：TypeScript / NestJS / Node.js / React / Vue 3，具备 SSE 流式交互、WebSocket 实时通信及复杂业务端到端交付经验。\n- 数据库与运维：PostgreSQL（pgvector）/ Redis / MySQL / MongoDB；Docker / Nginx（SSE 调优）/ Linux / CI/CD。",
   "appearance": {
     "color": "#5267b8",
     "fontSize": 13

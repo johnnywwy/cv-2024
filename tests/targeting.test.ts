@@ -17,7 +17,7 @@ describe('targeted resumes', () => {
     ])
     expect(current.work[0].subtitle).toBe('AI 应用开发工程师')
     expect(current.work[0].period).toBe('2024 年 10 月 ~ 2026 年 9 月')
-    expect(current.work[0].projects).toHaveLength(4)
+    expect(current.work[0].projects).toHaveLength(5)
     expect(current.work[0].projects[1].description).toContain('LangGraph')
     expect(source.work).toHaveLength(2)
 
@@ -110,7 +110,7 @@ describe('targeted resumes', () => {
     const output = projectResume(target)
     expect(output.projects).toHaveLength(0)
     expect(output.work).toHaveLength(1)
-    expect(output.work[0].projects).toHaveLength(3)
+    expect(output.work[0].projects).toHaveLength(4)
     expect(exportMarkdown(output)).not.toContain('校园运动教学管理平台')
     expect(exportMarkdown(output)).not.toContain('广州华夏汇海科技有限公司')
     expect(target.resume).toEqual(source)

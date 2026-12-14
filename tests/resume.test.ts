@@ -48,8 +48,8 @@ describe('resume backups', () => {
       '中软国际 / 珠海爱蒲京软件',
       '广州华夏汇海科技有限公司',
     ])
-    expect(source.work[0].projects).toHaveLength(4)
-    expect(source.work[0].projects[0].title).toContain('CDCC 入组政策导诊与家庭医生配对系统')
+    expect(source.work[0].projects).toHaveLength(5)
+    expect(source.work[0].projects[0].title).toContain('CDCC 智能政策导诊与家庭医生配对助手')
     expect(source.work[0].projects[1].description).toContain('LangGraph StateGraph')
   })
   it('switches between default AI resume and fullstack resume via URL query param', () => {
@@ -61,7 +61,7 @@ describe('resume backups', () => {
     const aiResume = createDefaultResume('ai')
     const fullstackResume = createDefaultResume('fullstack')
     expect(aiResume.profile.role).toBe('AI 应用开发工程师')
-    expect(aiResume.work[0].projects).toHaveLength(4)
+    expect(aiResume.work[0].projects).toHaveLength(5)
     expect(fullstackResume.profile.role).toBe('全栈开发工程师')
     expect(fullstackResume.work[0].projects).toHaveLength(1)
     expect(fullstackResume.work[0].projects[0].title).toBe('SHSOP')
