@@ -16,7 +16,7 @@ describe('targeted resumes', () => {
       '广州华夏汇海科技有限公司',
     ])
     expect(current.work[0].subtitle).toBe('AI 应用开发工程师')
-    expect(current.work[0].period).toBe('2024 年 10 月 ~ 2026 年 9 月')
+    expect(current.work[0].period).toBe('2024 年 10 月 ~ 2026 年 10 月')
     expect(current.work[0].projects).toHaveLength(5)
     expect(current.work[0].projects[1].description).toContain('LangGraph')
     expect(source.work).toHaveLength(2)
